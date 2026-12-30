@@ -12,12 +12,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Navegação entre páginas
 function showPage(pageId) {
+    // Cada playbook é um arquivo separado: se a página não está aqui, mantém a atual
+    const targetPage = document.getElementById(pageId);
+    if (!targetPage) return;
+
     // Esconder todas as páginas
     const pages = document.querySelectorAll('.page');
     pages.forEach(page => page.classList.remove('active'));
 
     // Mostrar página selecionada
-    const targetPage = document.getElementById(pageId);
     if (targetPage) {
         targetPage.classList.add('active');
         currentPage = pageId;
